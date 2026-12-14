@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Aluno - Sistema Acadêmico</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h3>SysDev</h3>
+        </div>
+        <nav class="menu">
+            <a href="dashboard.html">Início</a>
+            <a href="cadastro.html" class="ativo">Cadastrar Aluno</a>
+            <a href="listagem.html">Listar Alunos</a>
+            <a href="sobre.html">Sobre o Sistema</a>
+        </nav>
+        <button id="btnSair" class="btn-sair">Sair</button>
+    </aside>
+
+    <main class="conteudo">
+        <header>
+            <h1>Cadastrar Aluno</h1>
+            <span id="boasVindas">Olá, Usuário</span>
+        </header>
+
+        <section class="painel-box">
+            <form id="formCadastro">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="matricula">Matrícula (RA)</label>
+                    <input type="text" id="matricula" required>
+                </div>
+                <div class="form-group">
+                    <label for="curso">Curso</label>
+                    <input type="text" id="curso" required>
+                </div>
+                <button type="submit" class="btn-primario">Salvar Aluno</button>
+                <p id="msgSucesso" class="mensagem-sucesso"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+    <script>
+        document.getElementById("formCadastro").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const nome = document.getElementById("nome").value.trim();
+            const matricula = document.getElementById("matricula").value.trim();
+            const curso = document.getElementById("curso").value.trim();
+
+            const alunos = JSON.parse(localStorage.getItem("alunos")) || [];
+            alunos.push({ nome, matricula, curso });
+            localStorage.setItem("alunos", JSON.stringify(alunos));
+
+            this.reset();
+            document.getElementById("msgSucesso").textContent = "Aluno cadastrado com sucesso!";
+        });
+    </script>
+</body>
+</html>

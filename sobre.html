@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre - Sistema Acadêmico</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h3>SysDev</h3>
+        </div>
+        <nav class="menu">
+            <a href="dashboard.html">Início</a>
+            <a href="cadastro.html">Cadastrar Aluno</a>
+            <a href="listagem.html">Listar Alunos</a>
+            <a href="sobre.html" class="ativo">Sobre o Sistema</a>
+        </nav>
+        <button id="btnSair" class="btn-sair">Sair</button>
+    </aside>
+
+    <main class="conteudo">
+        <header>
+            <h1>Sobre o Sistema</h1>
+            <span id="boasVindas">Olá, Usuário</span>
+        </header>
+
+        <section class="painel-box">
+            <h2 style="margin-bottom: 1rem; color: #0f172a;">SysDev - Sistema Acadêmico</h2>
+            <p style="color: #334155; line-height: 1.6;">
+                Sistema web desenvolvido em HTML, CSS e JavaScript puro para gerenciamento de alunos,
+                utilizando o <strong>LocalStorage</strong> do navegador para persistência de dados.
+            </p>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
