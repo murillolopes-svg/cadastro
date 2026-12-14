@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f7f6;
+    color: #26332f;
+}
+
+.sidebar {
+    width: 230px;
+    background: #183c35;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 18px;
+}
+
+.logo h3 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 25px;
+    color: #a8e0c5;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.menu a {
+    color: #dce9e3;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    background: #2b5b4e;
+    color: white;
+}
+
+.btn-sair {
+    padding: 11px;
+    background: #d85c5c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-sair:hover {
+    background: #bd4545;
+}
+
+.conteudo {
+    flex: 1;
+    padding: 35px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #dce4df;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+#boasVindas {
+    color: #587067;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e2e9e5;
+    box-shadow: 0 3px 10px rgba(30, 60, 48, 0.06);
+    min-width: 220px;
+}
+
+.card h3 {
+    color: #587067;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #234d40;
+}
+
+.card .status-ok {
+    font-size: 16px;
+    color: #278456;
+}
+
+@media (max-width: 650px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .menu {
+        margin-bottom: 20px;
+    }
+
+    .conteudo {
+        padding: 22px;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
